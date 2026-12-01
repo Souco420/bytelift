@@ -2,19 +2,13 @@
 <html lang="en">
 
 <head>
-  <!-- Kódování znaků (aby fungovala diakritika) a nastavení pro mobily:
-       viewport říká telefonu, ať stránku nezmenšuje, ale zobrazí ji v šířce displeje.
-       Bez tohoto řádku by responzivita na mobilu nefungovala. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ByteLift - upgrade your body. Training plans, exercise database and nutrition tips.">
 
   <title>Exercise database | ByteLift</title>
-  <!-- ikona webu v záložce prohlížeče -->
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 
-  <!-- Styly: 1) Bootstrap 5.3.8, 2) ikony Bootstrap Icons, 3) fonty z Google Fonts,
-       4) náš vlastní style.css - je poslední, aby mohl přepsat pravidla Bootstrapu. -->
   <link href="./bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="./icons/bootstrap-icons.css" rel="stylesheet">
 
@@ -28,24 +22,15 @@
 
 <body>
 
-<!-- HLAVIČKA S MENU - stejná na všech stránkách -->
 <header>
-  <!-- navbar = Bootstrap komponenta menu
-       navbar-expand-lg = od šířky 992 px (lg) je menu v řádku, na menších displejích se schová pod "hamburger" tlačítko
-       navbar-dark = světlý text pro tmavé pozadí, sticky-top = menu zůstává nahoře při scrollování -->
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
-      <!-- Logo: ikona procesoru + text ByteLift, slovo "Byte" je zelené (třída logo-highlight) -->
       <a class="navbar-brand" href="./index.html">
         <i class="bi bi-cpu"></i> <span class="logo-highlight">Byte</span>Lift
       </a>
-      <!-- "Hamburger" tlačítko - vidět jen na mobilu/tabletu. Po kliknutí rozbalí
-           prvek s id="navbarCollapse" (data-bs-target), JavaScript k tomu dodává Bootstrap. -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <!-- Položky menu. ms-auto = odsune menu doprava. Každá položka má ikonu (<i class="bi ...">).
-           Třída active + aria-current označuje stránku, na které právě jsem. -->
       <div class="collapse navbar-collapse" id="navbarCollapse">
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
           <li class="nav-item">
@@ -74,9 +59,6 @@
 
 <main>
 
-  <!-- ZÁHLAVÍ PODSTRÁNKY: tmavý pruh s fotkou (třída page-header ve style.css),
-       drobečková navigace (breadcrumb = kde se nacházím: Home / název stránky),
-       nadpis stránky a krátký popis -->
   <div class="page-header">
     <div class="container">
       <nav aria-label="breadcrumb">
@@ -89,7 +71,6 @@
       <p class="lead mb-0">50+ exercises you can search, sort and filter.</p>
     </div>
   </div>
-  <!-- ÚVOD K TABULCE + vysvětlivky barev obtížnosti (Bootstrap Badge) -->
   <div class="container my-5">
     <div class="row g-4 mb-4">
       <div class="col-lg-8">
@@ -115,10 +96,6 @@
       </div>
     </div>
 
-    <!-- TABULKA CVIKŮ - 52 záznamů. Je to obyčejná HTML tabulka, vyhledávání, řazení
-         a stránkování k ní přidá knihovna DataTables (skript na konci stránky podle id="exercises").
-         data-order u obtížnosti = podle čeho se řadí (1 = Beginner, 2 = Intermediate, 3 = Advanced),
-         aby se neřadilo podle abecedy. -->
     <table id="exercises" class="table table-striped table-hover" style="width:100%">
       <thead class="table-dark">
         <tr>
@@ -611,8 +588,6 @@
 
 </main>
 
-<!-- PATIČKA - stejná na všech stránkách
-     row-cols-1 row-cols-md-3 = na mobilu 1 sloupec pod sebou, od 768 px (md) 3 sloupce vedle sebe -->
 <footer class="pt-4 pb-3 mt-auto">
   <div class="container">
     <div class="row row-cols-1 row-cols-md-3 g-3">
@@ -643,21 +618,15 @@
   </div>
 </footer>
 
-<!-- JavaScript Bootstrapu - díky němu fungují menu na mobilu, karusel, záložky,
-     modální okna a akordeon. Načítá se až na konci, aby se nejdřív zobrazil obsah. -->
 <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
-<!-- Knihovny pro tabulku: jQuery (DataTables ho potřebuje), DataTables a její vzhled pro Bootstrap 5 -->
 <script src="./js/jquery-3.7.1.js"></script>
 <script src="./js/dataTables.js"></script>
 <script src="./js/dataTables.bootstrap5.js"></script>
-<!-- Spuštění DataTables: z obyčejné HTML tabulky s id="exercises" udělá
-     tabulku s vyhledáváním, řazením podle sloupců a stránkováním.
-     $(document).ready = počkej, až se načte celá stránka (jQuery zápis). -->
 <script>
   $(document).ready(function () {
     $('#exercises').DataTable({
-      pageLength: 10,               // na jedné stránce je 10 řádků
-      lengthMenu: [5, 10, 25, 50]   // možnosti v nabídce "entries per page"
+      pageLength: 10,
+      lengthMenu: [5, 10, 25, 50]
     });
   });
 </script>
